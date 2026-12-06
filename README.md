@@ -51,6 +51,6 @@ QQ 音乐下载的 `.mflac` 是加密格式，不能直接供浏览器播放，�
 
 使用 GitHub Pages 从 `main` 分支的根目录部署。`.nojekyll` 保留原始静态文件。开启后，每次推送 `main` 会自动更新：
 
-https://crazyboymike.github.io/gina-christmas-tree/
+https://crazyboymike.github.io/toWellesleysGina/
 
 字体 Cormorant Garamond 使用 SIL Open Font License，见 `assets/OFL.txt`。
