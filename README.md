@@ -41,6 +41,12 @@ QQ 音乐下载的 `.mflac` 是加密格式，不能直接供浏览器播放，�
 
 修改 `index.html` 中的信件即可更新祝福。第三方音乐不包含在网页代码的许可范围内。
 
+## 信件图片
+
+- `assets/gina-wellesley.jpg`：用户提供的合照，保留原始 720 × 1280 分辨率和完整构图。
+- `assets/ice-blue-roses.jpg`：碎冰蓝玫瑰花束，750 × 903 像素，来源为[花礼网](https://www.hua.com/huayu/25032.html)，[原图](https://img01.hua.com/uploadpic/images/by_20230801163828812.jpg)。图片权益属于原作者，不属于网页代码的许可范围。
+- 两张图片均可从信中点击查看原图。
+
 ## 静态托管
 
 使用 GitHub Pages 从 `main` 分支的根目录部署。`.nojekyll` 保留原始静态文件。开启后，每次推送 `main` 会自动更新：
