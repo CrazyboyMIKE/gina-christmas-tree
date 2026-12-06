@@ -12,6 +12,7 @@
   <link rel="preload" href="./assets/cormorant-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script src="./tree.js" defer></script>
+  <script src="./soundtrack.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -63,6 +64,16 @@
     <footer class="footer"><p>愿所有美好，都如期而至。</p><p lang="en">CHRISTMAS 2026</p></footer>
   </div>
 
+  <section class="soundtrack-section" aria-labelledby="soundtrack-title">
+    <div class="soundtrack-copy">
+      <p class="soundtrack-note">让这首歌，陪你把冬天过得温柔一点。</p>
+      <h2 id="soundtrack-title">Amtrak <span>— Los Retros</span></h2>
+      <p id="music-status" role="status">正在准备音乐…</p>
+      <a href="https://www.youtube.com/watch?v=N-6ZE_1avDo" target="_blank" rel="noopener noreferrer">在 YouTube 收听完整歌曲</a>
+    </div>
+    <div class="soundtrack-player"><div id="music-player"></div></div>
+  </section>
+
   <dialog id="letter-dialog" class="letter-dialog" aria-labelledby="letter-title">
     <button class="close-button" type="button" data-close aria-label="关闭信件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     <div class="letter-star" aria-hidden="true">✦</div>
@@ -87,7 +98,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <audio id="music" preload="metadata" autoplay loop playsinline></audio>
   <noscript><p class="noscript">Gina，圣诞快乐！开启 JavaScript，即可看见为你闪耀的圣诞树。</p></noscript>
 </body>
 </html>

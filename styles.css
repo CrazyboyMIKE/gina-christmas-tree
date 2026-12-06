@@ -62,6 +62,13 @@ dialog::backdrop{background:#00130ec7;backdrop-filter:blur(9px)}
 .toast{position:fixed;bottom:80px;left:50%;transform:translate(-50%,15px);max-width:min(510px,calc(100vw - 48px));width:max-content;z-index:10;text-align:center;background:#102c24ed;color:#f1dbad;border:1px solid #e6c78940;padding:17px 25px;font-size:16px;line-height:1.7;border-radius:6px;opacity:0;pointer-events:none;transition:.5s;box-shadow:0 10px 40px #00140d66}
 .toast.visible{opacity:1;transform:translate(-50%,0)}
 .noscript{position:fixed;bottom:10px;left:10%;right:10%;text-align:center;color:var(--gold);z-index:9}
+.soundtrack-section{position:relative;z-index:3;max-width:1100px;margin:auto;padding:80px 65px 90px;display:flex;align-items:center;justify-content:space-between;gap:48px;border-top:1px solid var(--line)}
+.soundtrack-note{font-size:16px;letter-spacing:.08em;color:#d2d2ba;line-height:1.8;margin:0 0 14px}
+.soundtrack-copy h2{font:400 40px/1.2 var(--serif);color:var(--gold);margin:0 0 18px}.soundtrack-copy h2 span{font-size:23px;color:#bdc1a9}
+.soundtrack-copy #music-status{font-size:14px;line-height:1.8;color:#b3b9a5;margin:0 0 12px}
+.soundtrack-copy a{font-size:14px;text-underline-offset:5px;color:#d4c8a2}
+.soundtrack-player{width:320px;height:200px;flex-shrink:0;border:1px solid #ad98664d;border-radius:4px;overflow:hidden;background:#071912}.soundtrack-player iframe{display:block;border:0;width:100%;height:100%}
+@media(max-width:700px){.soundtrack-section{padding:40px 27px 55px;flex-direction:column;gap:26px;text-align:center;margin:0 25px}.soundtrack-copy h2{font-size:35px}.soundtrack-note{font-size:15px}.soundtrack-player{width:min(320px,calc(100vw - 54px));height:200px}}
 @keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes letter-in{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes equalize{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
@@ -71,4 +78,4 @@ dialog::backdrop{background:#00130ec7;backdrop-filter:blur(9px)}
 @media(max-width:380px){.header{padding-left:24px;padding-right:24px}.setting{gap:5px}.setting svg{display:none}h1{font-size:63px}.tree-scene{height:440px}.footer{flex-direction:column;gap:10px}}
 @media(min-width:701px) and (max-height:850px){.header{padding-top:31px;padding-bottom:10px}.main{min-height:530px}.greeting{padding-top:18px;padding-bottom:32px}h1{font-size:clamp(75px,7.2vw,105px);margin-bottom:25px}.intro{font-size:18px;margin:16px 0 27px;line-height:1.75}.actions{gap:19px}.gold-button{font-size:17px;padding:14px 28px;min-height:51px}.letter-link{font-size:16px}.tree-scene{min-height:530px}.footer{padding-top:15px;padding-bottom:31px}.now-playing{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:700px){body{position:relative}.page-frame{position:absolute}.star-touch{top:calc(4.5% - 32px)}}
+@media(max-width:700px){body{position:relative;overflow-x:clip}.page-frame{position:absolute}#christmas-tree{width:112%;left:-6%}.star-touch{top:calc(4.5% - 32px);left:calc(45.52% - 32px)}}

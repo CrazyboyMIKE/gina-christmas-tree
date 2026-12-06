@@ -2,10 +2,9 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const scene = new window.ChristmasScene($('christmas-tree'), $('snow'));
-  const music = $('music');
+  const soundtrack = window.GinaSoundtrack;
   const musicButton = $('music-toggle');
   const snowButton = $('snow-toggle');
-  let musicWanted = true;
   let toastTimer;
 
   function toast(message) {
@@ -21,28 +20,15 @@
     $('now-playing').hidden = !playing;
   }
 
-  async function playMusic(showError = false) {
-    if (!musicWanted || !music.getAttribute('src')) return;
-    try {
-      music.volume = .55;
-      await music.play();
-    } catch (error) {
-      musicState(false);
-      if (showError && error.name !== 'NotAllowedError') toast('音乐暂时没有加载好，请稍后再试一次。');
-    }
-  }
-
-  music.addEventListener('playing', () => musicState(true));
-  music.addEventListener('pause', () => musicState(false));
-  music.addEventListener('error', () => musicState(false));
+  soundtrack.subscribe(musicState);
   musicButton.addEventListener('click', () => {
-    if (!music.paused) { musicWanted = false; music.pause(); }
-    else { musicWanted = true; playMusic(true); }
+    if (soundtrack.playing) soundtrack.pause();
+    else soundtrack.play();
   });
   // Autoplay with sound is browser-controlled. A first gesture resumes playback
   // when needed; explicitly pausing the track is always respected afterward.
   const resumeOnGesture = e => {
-    if (musicWanted && music.paused && !musicButton.contains(e.target)) playMusic();
+    if (!musicButton.contains(e.target)) soundtrack.resume();
   };
   document.addEventListener('pointerdown', resumeOnGesture, {passive: true});
   document.addEventListener('keydown', e => {if(e.key === 'Enter' || e.key === ' ') resumeOnGesture(e);});
@@ -85,6 +71,4 @@
     toast('愿望已藏进星光里。愿它在某一天，轻轻实现。');
   });
 
-  // The local track is assigned when the audio asset is ready.
-  playMusic();
 })();
