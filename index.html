@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061c17">
+  <meta name="description" content="Gina，圣诞快乐。把星光挂上树梢，把温柔留给你。">
+  <meta property="og:title" content="Merry Christmas, Gina ✦">
+  <meta property="og:description" content="这棵圣诞树，和今晚的星光，都送给你。">
+  <title>Merry Christmas, Gina ✦</title>
+  <link rel="icon" href="./assets/star.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/cormorant-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./tree.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="page-frame" aria-hidden="true"></div>
+  <div class="page">
+    <header class="header">
+      <a class="dedication" href="#home" aria-label="送给 Gina 的圣诞礼物">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0c0 12-4 16-16 16 12 0 16 4 16 16 0-12 4-16 16-16C20 16 16 12 16 0Z"/></svg>
+        <span>FOR GINA</span>
+      </a>
+      <div class="settings" aria-label="氛围设置">
+        <button class="setting" id="music-toggle" type="button" aria-pressed="false" aria-label="播放 Amtrak — Los Retros">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l12-2v12M9 8l12-2"/><ellipse cx="6" cy="17" rx="3" ry="2"/><ellipse cx="18" cy="15" rx="3" ry="2"/></svg>
+          <span>音乐</span><span class="switch" aria-hidden="true"></span>
+        </button>
+        <span class="setting-divider" aria-hidden="true"></span>
+        <button class="setting" id="snow-toggle" type="button" aria-pressed="true" aria-label="关闭飘雪">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M20 14l-4 1 1 4M4 14l4 1-1 4M20 10l-4-1 1-4"/></svg>
+          <span>飘雪</span><span class="switch" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="home" class="main">
+      <section class="greeting" aria-labelledby="greeting-title">
+        <h1 id="greeting-title"><span>Merry</span><span>Christmas,</span><em>Gina.</em></h1>
+        <p class="intro">把星光挂上树梢，<br>把温柔留给你。</p>
+        <div class="actions">
+          <button class="gold-button" id="light-tree" type="button">点亮你的圣诞树</button>
+          <button class="letter-link" id="open-letter" type="button" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m3 5 9 8 9-8"/></svg>
+            <span>一封给你的信</span>
+          </button>
+        </div>
+        <div class="now-playing" id="now-playing" hidden>
+          <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>Amtrak <span class="artist">· Los Retros</span></span>
+        </div>
+      </section>
+
+      <section class="tree-scene" aria-label="一棵为 Gina 闪耀的圣诞树">
+        <canvas id="christmas-tree" aria-hidden="true"></canvas>
+        <button class="star-touch" id="make-wish" type="button" aria-label="轻触树顶星星，许一个愿望" aria-haspopup="dialog"></button>
+        <button class="tree-caption" id="wish-caption" type="button">轻触星星，许一个愿望</button>
+      </section>
+    </main>
+
+    <footer class="footer"><p>愿所有美好，都如期而至。</p><p lang="en">CHRISTMAS 2026</p></footer>
+  </div>
+
+  <dialog id="letter-dialog" class="letter-dialog" aria-labelledby="letter-title">
+    <button class="close-button" type="button" data-close aria-label="关闭信件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <div class="letter-star" aria-hidden="true">✦</div>
+    <p class="letter-date">DECEMBER 25, 2026</p>
+    <h2 id="letter-title">Dear Gina,</h2>
+    <div class="letter-body">
+      <p>想送你一棵不会枯萎的圣诞树，<br>也想把这个冬天的温柔，悄悄留给你。</p>
+      <p>愿你的生活里，有不期而遇的小惊喜，<br>有可以放心依靠的温暖，<br>也有做自己喜欢的事的勇气。</p>
+      <p>无论世界多么匆忙，<br>都希望你记得：<br><strong>你值得所有认真准备的美好。</strong></p>
+      <p>今天的星光为你亮起。<br>圣诞快乐，Gina。</p>
+    </div>
+    <p class="signature">With a little Christmas magic.</p>
+    <button class="letter-done" type="button" data-close>把这份温柔收好 <span aria-hidden="true">♡</span></button>
+  </dialog>
+
+  <dialog id="wish-dialog" class="wish-dialog" aria-labelledby="wish-title">
+    <button class="close-button" type="button" data-close aria-label="关闭许愿窗口"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <div class="wish-star" aria-hidden="true">✧</div>
+    <h2 id="wish-title">把愿望交给星星</h2>
+    <p>在心里许一个小小的愿望。<br>不用说出来，星星会替你记得。</p>
+    <button class="gold-button" id="send-wish" type="button">我许好愿望了</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="music" preload="metadata" autoplay loop playsinline></audio>
+  <noscript><p class="noscript">Gina，圣诞快乐！开启 JavaScript，即可看见为你闪耀的圣诞树。</p></noscript>
+</body>
+</html>
